@@ -14,6 +14,6 @@ Maps common traits to breakfast options:
 
 <img width="614" height="335" alt="Screenshot 2026-02-10 at 4 37 45 pm" src="https://github.com/user-attachments/assets/ee2a18ad-8899-4bdc-855f-0bfb900d591f" />
 
-In code there are an example for Hotels inclding a 3D plot:
+In code there are an example for hotel review keywords inclding a 3D plot:
 
 <img width="638" height="429" alt="Screenshot 2026-02-10 at 4 39 52 pm" src="https://github.com/user-attachments/assets/c7d7da50-2e56-4d63-a0e0-31afcf640f19" />

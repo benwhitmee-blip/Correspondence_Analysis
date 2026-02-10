@@ -1,0 +1,98 @@
+---
+title: 'Lecture 10: Code for replication'
+author: "Ben Whitmee"
+date: "Lecture 10"
+output: pdf_document
+---
+
+
+```{r setup, include=FALSE}
+options(htmltools.dir.version = FALSE)
+knitr::opts_chunk$set(echo = FALSE, fig.align = "center")
+require(magrittr)
+require(tidyverse)
+require(plotly)
+require(widgetframe)
+require(animation)
+require(scatterplot3d)
+require(DT)
+require(rgl)
+require(knitr)
+require(kableExtra)
+require(ggmap)
+require(htmlwidgets)
+require(htmltools)
+rm(list=ls())
+```
+
+
+# Beer Data
+
+```{r, echo=TRUE,message=FALSE}
+library(magrittr)
+library(dplyr)
+
+load('Beer.RData')
+Beer %>%
+  select(light,avail)%>% 
+  table%>% #Creates Tables
+  addmargins()-> #Includes totals
+  crosstab
+
+print(crosstab)
+```
+
+
+```{r 2dplot, echo=TRUE,out.width="90%",out.height="80%"}
+library(ggplot2)
+library(tibble)
+Beer %>%
+  select(light,avail)%>%
+  table->crosstab
+d1<-rbind(as.matrix(crosstab),t(as.matrix(crosstab)))
+d2<-c('light','light','avail','avail')
+d<-data.frame(x=d1[,1],y=d1[,2],variable=d2)%>%
+  rownames_to_column(var="value")
+ggplot(d,aes(x=x,y=y,col=variable,label=value))+
+  geom_point(size=6)+geom_text(size=6,hjust=0,nudge_x = 0.5)+
+  coord_cartesian(xlim=c(4,30))+
+  xlab('National,Nonlight')+
+  ylab('Regional,Light')
+```
+
+# Breakfast example 
+
+```{r breakfast,echo=FALSE} 
+ library(knitr) 
+ load('breakfast.RData') 
+ breakfastct<-table(breakfast) 
+ kable(t(breakfastct),format='latex')
+ 
+ library(ca) 
+caout<-ca(breakfastct) 
+plot(caout) 
+
+summary(caout,row=FALSE,column=FALSE) 
+``` 
+
+# Hotel Reviews
+
+```{r ,echo=TRUE} 
+load('hotels.RData') 
+kable(hoteltable[1:15,],format='latex')
+par(cex=0.8)
+hoteltable%>%ca%>%plot()  
+hoteltable%>%ca%>%summary(row=FALSE,column=FALSE) 
+``` 
+
+# Hotel Reviews: 3D Plot
+
+```{r,testgl, webgl=TRUE, cache=TRUE,echo=TRUE,eval=FALSE,fig.align='center',warning=FALSE,messages=FALSE,out.width="90%", out.height="80%"}
+library(rgl)
+knit_hooks$set(webgl = hook_webgl)
+invisible(open3d())
+load('hotels.RData')
+par(cex=0.4)
+hoteltable%>%ca%>%plot3d
+rglwidget()
+```
